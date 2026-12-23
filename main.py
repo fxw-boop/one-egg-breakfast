@@ -22,6 +22,8 @@ def gate_check(text: str) -> None:
         raise ValueError("entry is empty")
     if len(text) > MAX_LENGTH:
         raise ValueError(f"entry runs {len(text)} chars, gate is {MAX_LENGTH}")
+    if text != text.strip() or "\n" in text:
+        raise ValueError("entry must be one clean line, no stray whitespace")
 
 
 def main() -> None:
